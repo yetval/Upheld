@@ -13,11 +13,11 @@ export const BASE_IMAGE = 'node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c
 export const RELEASES = 'https://downloads.claude.ai/claude-code-releases';
 export const KEY_URL = 'https://downloads.claude.ai/keys/claude-code.asc';
 export const KEY_FINGERPRINT = '31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE';
-export const LABEL = 'agent-setup-test';
+export const LABEL = 'upheld';
 
 export const validVersion = (v: string) => /^\d+\.\d+\.\d+$/.test(v);
-export const cliImage = (v: string) => `agent-setup-test/cli:${v}`;
-export const workerImage = (v: string) => `agent-setup-test/worker:${v}`;
+export const cliImage = (v: string) => `upheld/cli:${v}`;
+export const workerImage = (v: string) => `upheld/worker:${v}`;
 
 export async function docker(args: string[], timeout = 60_000): Promise<string> {
   try { return (await exec('docker', args, { timeout, maxBuffer: 16 * 1024 * 1024 })).stdout.trim(); }
@@ -49,9 +49,9 @@ export async function resolveImage(version: string): Promise<string> {
   });
   const image = workerImage(version);
   if ((await label(image, `${LABEL}.version`)) !== version)
-    throw new SetupError(`Claude Code ${version} is not prepared. Run: agent-setup-test prepare --claude-version ${version}`);
+    throw new SetupError(`Claude Code ${version} is not prepared. Run: upheld prepare --claude-version ${version}`);
   if ((await label(image, `${LABEL}.worker`)) !== workerFiles().hash)
-    throw new SetupError(`The prepared worker is out of date. Run: agent-setup-test prepare --claude-version ${version}`);
+    throw new SetupError(`The prepared worker is out of date. Run: upheld prepare --claude-version ${version}`);
   return docker(['image', 'inspect', image, '--format', '{{.Id}}']);
 }
 export { label as imageLabel };

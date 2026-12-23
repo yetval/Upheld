@@ -34,10 +34,10 @@ test('JSON locations, strictness and duplicate keys', () => {
 });
 
 test('witness paths', () => {
-  const ok = { './.env': '.env', '.env': '.env', '*.pem': 'ast.pem', 'a/**': 'a/ast-witness.txt', '**/*.key': 'ast-dir/ast.key', 'x/': 'x/ast-witness.txt', 'a/*/b': 'a/ast-dir/b', '**': 'ast-witness.txt', 'f?.t': 'fa.t' };
+  const ok = { './.env': '.env', '.env': '.env', '*.pem': 'example.pem', 'a/**': 'a/upheld-witness.txt', '**/*.key': 'upheld-dir/example.key', 'x/': 'x/upheld-witness.txt', 'a/*/b': 'a/upheld-dir/b', '**': 'upheld-witness.txt', 'f?.t': 'fa.t' };
   for (const [p, w] of Object.entries(ok)) { expect(witness(p)).toEqual({ ok: true, path: w }); expect(safeRelative(w)).toBe(true); }
   for (const p of ['../x', 'a/../../b', 'a[bc]', '', '/', 'a//b', 'a\\b', 'x\u0000']) expect(witness(p).ok).toBe(false);
-  expect(witness('src/**/*.{ts,tsx}', { braces: true })).toEqual({ ok: true, path: 'src/ast-dir/ast.ts' });
+  expect(witness('src/**/*.{ts,tsx}', { braces: true })).toEqual({ ok: true, path: 'src/upheld-dir/example.ts' });
 });
 
 test('fixture paths cannot leave their root', () => {

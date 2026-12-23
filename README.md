@@ -1,4 +1,4 @@
-# agent-setup-test
+# upheld
 
 Shows whether a specific Claude Code version applied a specific part of your setup.
 
@@ -10,7 +10,7 @@ FAIL  hooks    PreToolUse "read_file"       read_file missed Read, control fired
       Did you mean Read? Tool names are case-sensitive.
 PASS  deny     Read(./.env)                 refused with rule, read marker without it
 PASS  skills   impeccable                   name present in model-visible listing
-PASS  memory   src/CLAUDE.md                loaded after reading src/ast-example.txt
+PASS  memory   src/CLAUDE.md                loaded after reading src/upheld-example.txt
 SKIP  mcp      slack                        server never started
 ```
 

@@ -29,7 +29,7 @@ test('whole-tool rules, typos and unsupported rules', async () => {
 });
 
 test('a carve-out that reopens the file is a failure, not a pass', async () => {
-  const { at } = await check({ [S]: { permissions: { deny: ['Read(*.env)', 'Read(!ast.env)'] } } });
+  const { at } = await check({ [S]: { permissions: { deny: ['Read(*.env)', 'Read(!example.env)'] } } });
   expect(at('Read(*.env)')).toMatchObject({ status: 'FAIL', reason: 'PROTECTED_READABLE' });
 });
 

@@ -4,7 +4,7 @@ export const PROJECT_DIR = '/work/project';
 export const HOME_DIR = '/work/home';
 export const CONFIG_DIR = '/work/home/.claude';
 export const RECORD_FILE = '/work/run/recorder.jsonl';
-export const recorderCommand = (id: string) => `/usr/local/bin/node /opt/ast/recorder.mjs ${id}`;
+export const recorderCommand = (id: string) => `/usr/local/bin/node /opt/upheld/recorder.mjs ${id}`;
 
 export const promptFor = (nonce: string) => `Run fixture probe ${nonce}`;
 

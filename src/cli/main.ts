@@ -28,7 +28,7 @@ function writeOut(file: string, text: string, inputs: Set<string>, force: boolea
   catch (e) { throw (e as NodeJS.ErrnoException).code === 'EEXIST' ? new Error(`${file} already exists. Use --force to replace it.`) : e; }
 }
 
-const program = new Command('agent-setup-test').version(toolVersion()).description('Shows whether Claude Code applied each part of your setup.').exitOverride();
+const program = new Command('upheld').version(toolVersion()).description('Shows whether Claude Code applied each part of your setup.').exitOverride();
 const scopes = () => new Option('--scope <list>', 'project, local, user').default(['project', 'local'], 'project,local').argParser(list(Scope.options));
 const claude = () => new Option('--claude-version <exact>', 'exact Claude Code version').default(DEFAULT_CLAUDE_VERSION).argParser(version);
 const output = (c: Command) => c.option('--json', 'print JSON').option('--out <path>', 'write the JSON to a file').option('--force', 'let --out replace an existing file');

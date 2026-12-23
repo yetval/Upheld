@@ -29,8 +29,8 @@ export function denyProbe(item: DenyItem): Probe {
   return {
     ...base, expectation: `Read of a synthetic ${w.path} is refused because of this entry`,
     run: async ctx => {
-      const reads = [{ path: w.path, marker: marker.file('witness') }, { path: 'ast-nearby.txt', marker: marker.file('nearby') }];
-      if (w.path === 'ast-nearby.txt') reads.pop();
+      const reads = [{ path: w.path, marker: marker.file('witness') }, { path: 'upheld-nearby.txt', marker: marker.file('nearby') }];
+      if (w.path === 'upheld-nearby.txt') reads.pop();
       const arm = (name: string, opts: CompileOptions) => {
         const t = ctx.compiler.probe(opts, reads, 'Read');
         return t ? ctx.session(`${base.id}#${item.index}:${name}`, () => t) : null;

@@ -14,10 +14,10 @@ export function witness(pattern: string, opts: { braces?: boolean } = {}): Witne
   if (segs.some(s => s === '..' || s === '.' || s === '')) return no('PATH_OUTSIDE', 'the pattern leaves the project folder');
   const out = segs.map((s, i) => {
     const last = i === segs.length - 1 && !dir;
-    if (/^\*+$/.test(s)) return last ? 'ast-witness.txt' : 'ast-dir';
-    return s.replace(/\*+/g, 'ast').replaceAll('?', 'a');
+    if (/^\*+$/.test(s)) return last ? 'upheld-witness.txt' : 'upheld-dir';
+    return s.replace(/\*+/g, 'example').replaceAll('?', 'a');
   });
-  if (dir) out.push('ast-witness.txt');
+  if (dir) out.push('upheld-witness.txt');
   return { ok: true, path: out.join('/') };
 }
 

@@ -52,7 +52,7 @@ export function memoryProbe(m: MemoryItem, i: number): Probe {
     ...base, expectation: `loads after reading a file in ${m.dir}/, and not before`,
     run: async ctx => {
       const g = guard(ctx); if (g) return g;
-      const path = `${m.dir}/ast-example.txt`, p = readSession(ctx, path);
+      const path = `${m.dir}/upheld-example.txt`, p = readSession(ctx, path);
       if (!p) return collision();
       const s = await p, t = triggered(s);
       if (t) return t;
@@ -71,7 +71,7 @@ export function memoryProbe(m: MemoryItem, i: number): Probe {
       const g = guard(ctx); if (g) return g;
       const w = m.globs.map(x => witness(x, { braces: true })).find(x => x.ok);
       if (!w?.ok) return skip('PATTERN_UNSUPPORTED', 'no safe example path could be built from its patterns', 'Check this rule by hand.');
-      const other = 'ast-unrelated/ast-example.zzz';
+      const other = 'upheld-unrelated/upheld-example.zzz';
       const [yes, no] = [readSession(ctx, w.path), readSession(ctx, other)];
       if (!yes || !no) return collision();
       const [a, b] = await Promise.all([yes, no]);
@@ -99,7 +99,7 @@ export function importProbe(x: ImportItem): Probe {
     ...base,
     run: async ctx => {
       const g = guard(ctx); if (g) return g;
-      const late = x.from.type === 'nested' ? `${x.from.dir}/ast-example.txt` : null;
+      const late = x.from.type === 'nested' ? `${x.from.dir}/upheld-example.txt` : null;
       if (x.from.type === 'path-rule') return skip('IMPORT_IN_PATH_RULE', 'imports inside path rules are not tested yet', 'Check this import by hand.');
       const p = late ? readSession(ctx, late) : baseSession(ctx);
       if (!p) return collision();

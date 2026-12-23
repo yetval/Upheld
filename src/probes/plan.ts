@@ -16,7 +16,7 @@ export function plan(inv: Inventory, imports: ImportItem[], load: Map<SettingsFi
   const probes = [
     ...inv.settings.map(f => settingsProbe(f, load?.get(f) ?? (f.doc.error
       ? { status: 'FAIL', reason: 'SETTINGS_INVALID_JSON', summary: `invalid JSON near line ${f.doc.error.line}, so nothing in this file is in effect` }
-      : skip('NOT_RUN', 'needs a test run', 'Run agent-setup-test test.')))),
+      : skip('NOT_RUN', 'needs a test run', 'Run upheld test.')))),
     ...inv.deny.map(d => gate(d.file, denyProbe(d))),
     ...inv.hooks.map(h => {
       const k = `${h.source.scope}:${h.event}`, n = (perEvent.get(k) ?? 0) + 1;

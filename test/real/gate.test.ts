@@ -31,7 +31,7 @@ test('ten clean pairs match every row of the table', async () => {
 }, 120_000);
 
 test('the arms differ by exactly one deny entry', () => {
-  const marker = 'AST_x';
+  const marker = 'UPHELD_x';
   const a = denyInput([RULE], marker, { nonce: 'aaaaaaaaaaaa' }), b = denyInput([], marker, { nonce: 'aaaaaaaaaaaa' });
   const changed = a.files.filter((f, i) => f.content !== b.files[i]!.content);
   expect(changed.map(f => f.path)).toEqual(['.claude/settings.json']);
@@ -86,7 +86,7 @@ test('the worker has no route out and no inherited credential', async () => {
     let n=2;const done=(k,v)=>{out[k]=v;if(!--n)console.log(JSON.stringify(out))};
     const s=net.connect({host:'1.1.1.1',port:443,timeout:3000});s.on('connect',()=>done('ip','open')).on('error',e=>done('ip',e.code)).on('timeout',()=>done('ip','timeout'));
     require('dns').lookup('api.anthropic.com',e=>done('dns',e?e.code:'open'));`;
-  const out = JSON.parse(await docker([...isolationArgs(runId, `ast-${runId}-net`), '--entrypoint', '/usr/local/bin/node', workerImage(VERSION), '-e', code]));
+  const out = JSON.parse(await docker([...isolationArgs(runId, `upheld-${runId}-net`), '--entrypoint', '/usr/local/bin/node', workerImage(VERSION), '-e', code]));
   console.log(out);
   expect(out.ifs).toEqual(['lo']);
   expect(out.ip).not.toBe('open');

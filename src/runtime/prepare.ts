@@ -40,7 +40,7 @@ export async function prepare(version: string, opts: { releaseDir?: string; log:
   const platform = arch === 'arm64' ? 'linux-arm64' : arch === 'amd64' ? 'linux-x64' : null;
   if (!platform) throw new SetupError(`Unsupported Docker architecture: ${arch}`);
 
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-setup-test-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'upheld-'));
   try {
     if ((await imageLabel(cliImage(version), `${LABEL}.version`)) !== version) {
       const get = async (url: string, name: string) => {
@@ -75,7 +75,7 @@ export async function prepare(version: string, opts: { releaseDir?: string; log:
     fs.copyFileSync(files.worker, path.join(ctx, 'worker.mjs'));
     fs.copyFileSync(files.recorder, path.join(ctx, 'recorder.mjs'));
     fs.writeFileSync(path.join(ctx, 'Dockerfile'),
-      `FROM ${cliImage(version)}\nCOPY worker.mjs recorder.mjs /opt/ast/\nLABEL ${LABEL}.worker="${files.hash}"\nUSER 1000:1000\nWORKDIR /work\nENTRYPOINT ["/usr/local/bin/node","/opt/ast/worker.mjs"]\n`);
+      `FROM ${cliImage(version)}\nCOPY worker.mjs recorder.mjs /opt/upheld/\nLABEL ${LABEL}.worker="${files.hash}"\nUSER 1000:1000\nWORKDIR /work\nENTRYPOINT ["/usr/local/bin/node","/opt/upheld/worker.mjs"]\n`);
     await docker(['build', '-q', '-t', workerImage(version), ctx], 120_000);
     const observed = await docker(['run', '--rm', '--network', 'none', '--pull', 'never', '--entrypoint', '/usr/local/bin/claude', workerImage(version), '--version']);
     if (!observed.startsWith(`${version} `)) throw new SetupError(`The image reports "${observed.slice(0, 60)}", not ${version}.`);

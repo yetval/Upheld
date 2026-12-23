@@ -6,7 +6,7 @@ import { fillMarker, hookProblem, marker, unfill } from '../fixtures/compile.ts'
 import { skip, type Context, type Probe } from './context.ts';
 
 /** One shared session: startup, a prompt, one allowed Read, and a stop. Hooks, skills and startup instructions all use it. */
-export const TRIGGER = 'ast-allowed.txt';
+export const TRIGGER = 'upheld-allowed.txt';
 export const baseSession = (ctx: Context) =>
   ctx.session('base', () => ctx.compiler.probe({ hookControls: true }, [{ path: TRIGGER, marker: marker.file('allowed') }], 'Read,Skill')!);
 

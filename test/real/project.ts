@@ -6,7 +6,7 @@ import type { Check, Report } from '../../src/evidence/types.ts';
 import { DEFAULT_CLAUDE_VERSION } from '../../src/adapters/claude/launch.ts';
 
 export function project(files: Record<string, unknown>): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ast-test-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'upheld-test-'));
   for (const [p, c] of Object.entries(files)) {
     fs.mkdirSync(path.dirname(path.join(dir, p)), { recursive: true });
     fs.writeFileSync(path.join(dir, p), typeof c === 'string' ? c : JSON.stringify(c, null, 2));

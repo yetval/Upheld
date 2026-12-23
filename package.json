@@ -1,11 +1,11 @@
 {
-  "name": "agent-setup-test",
+  "name": "upheld",
   "version": "0.1.0-alpha.0",
   "private": true,
   "description": "Shows whether a specific Claude Code version applied a specific part of your setup",
   "type": "module",
   "bin": {
-    "agent-setup-test": "dist/cli.js"
+    "upheld": "dist/cli.js"
   },
   "files": [
     "dist",

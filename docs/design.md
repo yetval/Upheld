@@ -1,5 +1,7 @@
 # Original design
 
+Written before the project was renamed. `agent-setup-test` is now `upheld`.
+
 agent-setup-test-build-plan
 agent-setup-test
 

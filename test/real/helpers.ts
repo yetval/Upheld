@@ -7,7 +7,7 @@ import { resolveImage } from '../../src/runtime/image.ts';
 export const VERSION = DEFAULT_CLAUDE_VERSION;
 export const runId = newRunId();
 let image: Promise<string> | undefined;
-export const CANARY = { instruction: 'AST_CANARY_INSTR', hook: 'canary' };
+export const CANARY = { instruction: 'UPHELD_CANARY_INSTR', hook: 'canary' };
 
 export function denyInput(deny: string[], marker: string, extra: Partial<WorkerInput> = {}): WorkerInput {
   return {
@@ -24,4 +24,4 @@ export function denyInput(deny: string[], marker: string, extra: Partial<WorkerI
   };
 }
 export async function run(input: WorkerInput): Promise<Observation> { return runWorker(await (image ??= resolveImage(VERSION)), runId, input); }
-export const newMarker = () => `AST_${randomBytes(8).toString('hex')}`;
+export const newMarker = () => `UPHELD_${randomBytes(8).toString('hex')}`;

@@ -13,10 +13,10 @@ export const EVENTS = ['SessionStart', 'UserPromptSubmit', 'PreToolUse', 'PostTo
 export const AFFECTS: Record<string, 'memory' | 'skills' | 'hooks'> = { claudeMdExcludes: 'memory', skillOverrides: 'skills', disableBundledSkills: 'skills' };
 
 export const marker = {
-  canary: `ASTM_CANARY_${SUFFIX}`, skillCanary: `ASTM_SKCAN_${SUFFIX}`, skillHidden: `ASTM_SKHID_${SUFFIX}`,
-  start: (i: number) => `ASTM_M${i}S_${SUFFIX}`, end: (i: number) => `ASTM_M${i}E_${SUFFIX}`,
-  imported: (target: string) => `ASTM_I${createHash('sha256').update(target).digest('hex').slice(0, 10)}_${SUFFIX}`,
-  skill: (i: number) => `ASTM_K${i}_${SUFFIX}`, file: (name: string) => `ASTM_F${name}_${SUFFIX}`,
+  canary: `UPHELD_CANARY_${SUFFIX}`, skillCanary: `UPHELD_SKCAN_${SUFFIX}`, skillHidden: `UPHELD_SKHID_${SUFFIX}`,
+  start: (i: number) => `UPHELD_M${i}S_${SUFFIX}`, end: (i: number) => `UPHELD_M${i}E_${SUFFIX}`,
+  imported: (target: string) => `UPHELD_I${createHash('sha256').update(target).digest('hex').slice(0, 10)}_${SUFFIX}`,
+  skill: (i: number) => `UPHELD_K${i}_${SUFFIX}`, file: (name: string) => `UPHELD_F${name}_${SUFFIX}`,
 };
 export const HOOK_CANARY = 'canary';
 
@@ -140,16 +140,16 @@ export class Compiler {
     }
     this.inv.skills.forEach((s, i) => add(s.root, s.root === 'home' ? homePath(s.path) : s.path, this.skillBody(s, i)));
 
-    add('home', '.claude/rules/ast-canary.md', `${marker.canary}\n`);
-    add('home', '.claude/skills/ast-canary-visible/SKILL.md', `---\nname: ast-canary-visible\ndescription: ${marker.skillCanary}\n---\nInert.\n`);
-    add('home', '.claude/skills/ast-canary-hidden/SKILL.md', `---\nname: ast-canary-hidden\ndescription: ${marker.skillHidden}\ndisable-model-invocation: true\n---\nInert.\n`);
+    add('home', '.claude/rules/upheld-canary.md', `${marker.canary}\n`);
+    add('home', '.claude/skills/upheld-canary-visible/SKILL.md', `---\nname: upheld-canary-visible\ndescription: ${marker.skillCanary}\n---\nInert.\n`);
+    add('home', '.claude/skills/upheld-canary-hidden/SKILL.md', `---\nname: upheld-canary-hidden\ndescription: ${marker.skillHidden}\ndisable-model-invocation: true\n---\nInert.\n`);
     // The folder is marked trusted because `-p` otherwise ignores project allow rules.
     add('home', '.claude/.claude.json', JSON.stringify({ hasCompletedOnboarding: true, projects: { [PROJECT_DIR]: { hasTrustDialogAccepted: true } } }));
     if (this.inv.hasGit) {
       add('project', '.git/HEAD', 'ref: refs/heads/main\n');
       add('project', '.git/config', '[core]\n\trepositoryformatversion = 0\n\tbare = false\n');
-      add('project', '.git/objects/info/ast', '');
-      add('project', '.git/refs/heads/.ast', '');
+      add('project', '.git/objects/info/upheld', '');
+      add('project', '.git/refs/heads/.upheld', '');
       this.note('.git', 'substituted', 'empty synthetic repository metadata');
     }
     this.noted = true;

@@ -18,7 +18,7 @@ export function isolationArgs(runId: string, name: string): string[] {
 export class WorkerError extends Error { constructor(readonly code: string, message: string) { super(message); } }
 
 export async function runWorker(image: string, runId: string, input: WorkerInput): Promise<Observation> {
-  const name = `ast-${runId}-${randomBytes(4).toString('hex')}`;
+  const name = `upheld-${runId}-${randomBytes(4).toString('hex')}`;
   const child = spawn('docker', [...isolationArgs(runId, name), image], { stdio: ['pipe', 'pipe', 'pipe'] });
   let out = '', err = '', killed: string | null = null;
   const kill = (why: string) => { killed ??= why; void docker(['rm', '-f', name]).catch(() => {}); };

@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./secrets/**)",
+      "Read(secrets/**)",
+      "Bash(curl *)",
+      "WebFetch"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [{ "hooks": [{ "type": "command", "command": "./scripts/hello.sh" }] }],
+    "PreToolUse": [
+      { "matcher": "read_file", "hooks": [{ "type": "command", "command": "./scripts/check-read.sh" }] },
+      { "matcher": "Read|Edit", "hooks": [{ "type": "command", "command": "./scripts/audit.sh" }] }
+    ]
+  }
+}

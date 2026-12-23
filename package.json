@@ -1,0 +1,39 @@
+{
+  "name": "agent-setup-test",
+  "version": "0.1.0-alpha.0",
+  "private": true,
+  "description": "Shows whether a specific Claude Code version applied a specific part of your setup",
+  "type": "module",
+  "bin": {
+    "agent-setup-test": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "docker",
+    "examples",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run test/unit test/protocol",
+    "test:gate": "npm run build && vitest run test/real/gate.test.ts",
+    "test:cli": "npm run build && vitest run test/real --exclude test/real/gate.test.ts",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "commander": "^15.1.0",
+    "jsonc-parser": "^3.3.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

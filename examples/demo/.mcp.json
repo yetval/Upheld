@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "slack": { "type": "http", "url": "https://example.invalid/mcp" }
+  }
+}

@@ -73,3 +73,7 @@ A deleted rule leaves nothing to test, so this release cannot notice one that we
 ## Development
 
 `npm test` needs no Docker. `npm run test:gate` proves the core experiment, and `npm run test:cli` runs the rest against the real CLI. Run `prepare` again after changing worker code. The original design is in `docs/design.md`.
+
+## License
+
+MIT
